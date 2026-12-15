@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Cá Nhân - Nguyễn Trường Cẩm Tú</title>
+    <title>Portfolio CNTT - Nguyễn Trường Cẩm Tú</title>
     <style>
         :root {
             --primary: #db2777;
@@ -56,8 +56,18 @@
 
         .hero {
             text-align: center;
-            padding: 64px 20px;
+            padding: 56px 20px;
             background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+        }
+        .avatar {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(219,39,119,0.22);
+            margin-bottom: 18px;
+            background: #fff;
         }
         .badges {
             display: flex;
@@ -77,22 +87,25 @@
             box-shadow: 0 2px 6px rgba(219,39,119,0.08);
         }
         .hero h1 { font-size: 2.15rem; margin-bottom: 12px; color: #0f172a; }
-        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin: 0 auto 24px; }
+        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 720px; margin: 0 auto 20px; }
         .btn {
             background: var(--primary);
             color: #fff;
-            padding: 12px 24px;
+            padding: 11px 22px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
             transition: 0.25s;
+            display: inline-block;
+            text-decoration: none;
         }
         .btn:hover { background: var(--primary-dark); }
 
-        section { padding: 56px 8%; }h3.title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--primary-dark); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        section { padding: 56px 8%; }
+        h3.title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--primary-dark); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
 
         .card {
             background: var(--card);
@@ -101,14 +114,83 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
             transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
         }
         .card:hover { transform: translateY(-4px); }
         .card.highlight {
             border-top: 4px solid var(--primary);
             background: linear-gradient(180deg, #fff5fa 0%, #ffffff 35%);
         }
+        .illust-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+        }
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .tag {
+            background: var(--accent-bg);
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
         .card h4 { font-size: 1.15rem; margin-bottom: 10px; color: #0f172a; }
         .card p { color: var(--muted); }
+
+        /* Khu vực Video lập trình & Âm thanh Tiến Quân Ca */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+        .video-wrapper {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        video {
+            width: 100%;
+            max-width: 320px;
+            max-height: 520px;
+            border-radius: 8px;
+            background: #000;
+        }
+        .anthem-box {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 12px;
+        }
+        .anthem-verse {
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 3px solid #e11d48;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.93rem;
+            color: #881337;
+            font-style: italic;
+        }
+        audio {
+            width: 100%;
+            margin-top: 14px;
+            border-radius: 8px;
+        }
 
         footer { text-align: center; padding: 24px 16px; background: #1e293b; color: #fff; margin-top: 24px; }
         footer p { font-size: 0.95rem; }
@@ -118,7 +200,7 @@
             header { flex-direction: column; align-items: flex-start; padding: 12px 5%; gap: 8px; }
             nav { width: 100%; justify-content: flex-start; gap: 6px 10px; }
             nav a { font-size: 0.88rem; padding: 4px 6px; }
-            .hero { padding: 48px 16px; }
+            .hero { padding: 44px 16px; }
             .hero h1 { font-size: 1.7rem; }
             section { padding: 44px 5%; }
         }
@@ -131,17 +213,60 @@
         <nav>
             <a href="#about">Giới thiệu</a>
             <a href="#goals">Mục tiêu</a>
-            <a href="#skills">Kỹ năng</a>
+            <a href="#skills">Kỹ năng IT</a>
             <a href="#projects">Dự án</a>
+            <a href="#media">Video &amp; Tiến Quân Ca</a>
             <a href="#contact">Liên hệ</a>
         </nav>
     </header>
 
     <div class="hero" id="about">
+        <img class="avatar" src="https://unsplash.com" alt="Ảnh đại diện Nguyễn Trường Cẩm Tú">
+
         <div class="badges">
+            <span class="badge">💻 Định hướng Công nghệ Thông tin</span>
             <span class="badge">🎓 Tuyển sinh Đại học</span>
             <span class="badge">🏆 Xin học bổng</span>
-            <span class="badge">💼 Tìm kiếm việc làm</span>
+            <span class="badge">💼 Thực tập &amp; Việc làm</span>
         </div>
-        <h1>Xin chào, mình là Tú</h1>
+
+        <h1>Xin chào, mình là Nguyễn Trường Cẩm Tú</h1>
+        <p>Mình đam mê lập trình, thiết kế giao diện website và khám phá cách công nghệ giải quyết các bài toán thực tế. Với tinh thần ham học hỏi và sự nghiêm túc trong tư duy, mình luôn nỗ lực rèn luyện kiến thức mỗi ngày cho hành trình ngành Công nghệ thông tin.</p>
+        <p style="margin-top: -8px;">Gmail liên hệ: <strong>camtu.it@gmail.com</strong></p>
+        <a href="mailto:camtu.it@gmail.com" class="btn">Gửi Gmail cho mình</a>
+    </div>
+
+    <section id="goals">
+        <h3 class="title">Mục tiêu phát triển</h3>
+        <div class="grid">
+            <div class="card highlight">
+                <h4>🎓 Tuyển sinh Đại học</h4>
+                <p>Trúng tuyển chuyên ngành Công nghệ thông tin / Kỹ thuật phần mềm, xây dựng tư duy thuật toán và nền tảng khoa học máy tính bài bản.</p>
+            </div>
+            <div class="card highlight">
+                <h4>🏆 Xin học bổng</h4>
+                <p>Duy trì kết quả học tập xuất sắc, tích cực tham gia các cuộc thi Tin học, STEM và sáng tạo sản phẩm số để chinh phục các suất học bổng.</p>
+            </div>
+            <div class="card highlight">
+                <h4>💼 Tìm kiếm việc làm</h4>
+                <p>Tìm kiếm cơ hội thực tập Front-end hoặc cộng tác viên phát triển web để cọ xát quy trình làm việc nhóm thực tế với Git và dự án thật.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h3 class="title">Nội dung &amp; Hình ảnh minh họa Kỹ năng IT</h3>
+        <div class="grid">
+            <div class="card">
+                <img class="illust-img" src="https://unsplash.com" alt="Minh họa lập trình web HTML CSS">
+                <h4>🌐 Lập trình Web Front-end</h4>
+                <p>Xây dựng giao diện website chuẩn cấu trúc, bố cục khoa học và tương thích mượt mà trên cả điện thoại lẫn máy tính bằng HTML5, CSS3 và JavaScript.</p>
+                <div class="tag-row">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">Responsive</span>
+                </div>
+            </div>
+            <div class="card">
+
         
